@@ -8,7 +8,8 @@ require_once __DIR__ . '/models/News.php';
 require_once __DIR__ . '/models/Setting.php';
 
 // Fetch dynamic featured news articles for Media Center section
-$featuredNews = News::getFeatured(4);
+// Homepage slider shows 4 cards per row; load more so the arrows have something to scroll to
+$featuredNews = News::getFeatured((int)Setting::getOr('home_media_count', 8));
 
 // Page Metadata
 $pageTitle = Setting::get('site_name', 'VNCHIP Technology JSC') . ' | Turnkey IC Design & Semiconductor Innovation';

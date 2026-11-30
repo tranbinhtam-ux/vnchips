@@ -267,8 +267,10 @@
   }
 
   .biz-uni-grid {
-    grid-template-columns: repeat(2, 1fr);
     gap: 14px;
+  }
+  .biz-uni-card {
+    flex: 0 0 calc((100% - 14px) / 2);
   }
 
   /* Timeline mobile: swipe horizontally */
@@ -325,8 +327,8 @@
     --success-per-view: 2;
   }
 
-  .biz-uni-grid {
-    grid-template-columns: repeat(3, 1fr);
+  .biz-uni-card {
+    flex: 0 0 calc((100% - 40px) / 3);
   }
 
   /* Sustainable Tablet */
