@@ -211,6 +211,38 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('hashchange', handleHashAccordion);
 
   // 6. CAROUSEL HELPERS
+  /**
+   * Eased horizontal scroll (replaces the browser's abrupt scrollBy smooth):
+   * 650ms ease-in-out, always lands exactly on a card boundary, and a click during an
+   * animation retargets from the current goal so rapid presses stay fluid.
+   */
+  const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const glideTo = (track, target, duration = 650) => {
+    const max = track.scrollWidth - track.clientWidth;
+    target = Math.max(0, Math.min(max, target));
+    if (track._glide) cancelAnimationFrame(track._glide);
+    const from = track.scrollLeft;
+    const delta = target - from;
+    if (Math.abs(delta) < 1) return;
+    track._glideTarget = target;
+    track.style.scrollSnapType = 'none';          // snapping would fight the animation
+    track.style.scrollBehavior = 'auto';
+    const t0 = performance.now();
+    const frame = now => {
+      const p = Math.min(1, (now - t0) / duration);
+      track.scrollLeft = from + delta * easeInOutCubic(p);
+      if (p < 1) {
+        track._glide = requestAnimationFrame(frame);
+      } else {
+        track._glide = null;
+        track._glideTarget = null;
+        track.style.scrollSnapType = '';
+        track.style.scrollBehavior = '';
+      }
+    };
+    track._glide = requestAnimationFrame(frame);
+  };
+
   const setupCarousel = (prevBtnSel, nextBtnSel, trackSel) => {
     const prevBtn = document.querySelector(prevBtnSel);
     const nextBtn = document.querySelector(nextBtnSel);
@@ -224,12 +256,25 @@ document.addEventListener('DOMContentLoaded', () => {
         const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
         return card.getBoundingClientRect().width + gap;
       };
-      prevBtn.addEventListener('click', () => {
-        track.scrollBy({ left: -step(), behavior: 'smooth' });
-      });
-      nextBtn.addEventListener('click', () => {
-        track.scrollBy({ left: step(), behavior: 'smooth' });
-      });
+      // Next card boundary from the current goal (or position), so we never stop mid-card
+      const move = dir => {
+        const s = step();
+        const base = track._glideTarget != null ? track._glideTarget : track.scrollLeft;
+        const index = dir > 0 ? Math.floor(base / s + 0.02) + 1 : Math.ceil(base / s - 0.02) - 1;
+        glideTo(track, index * s);
+      };
+      prevBtn.addEventListener('click', () => move(-1));
+      nextBtn.addEventListener('click', () => move(1));
+
+      // Disabled look at the ends (arrows stay clickable, just dimmed)
+      const refresh = () => {
+        const max = track.scrollWidth - track.clientWidth - 1;
+        prevBtn.classList.toggle('is-end', track.scrollLeft <= 1);
+        nextBtn.classList.toggle('is-end', track.scrollLeft >= max);
+      };
+      track.addEventListener('scroll', refresh, { passive: true });
+      window.addEventListener('resize', refresh);
+      refresh();
     }
   };
 

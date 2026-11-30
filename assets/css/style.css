@@ -4821,3 +4821,9 @@ a.key-team-card {
 
 /* Live Edit: an empty logo slot is only drawn for a signed-in admin, as a dashed placeholder */
 .biz-uni-card.live-empty-slot { opacity: 0.45; border: 2px dashed #CBD5E1; }
+
+/* Carousel arrows at either end: dimmed, still clickable */
+.slider-btn.is-end, .nav-arrow-btn.is-end { opacity: 0.35; }
+.slider-btn, .nav-arrow-btn { transition: opacity 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease; }
+/* cards settle softly while a track glides */
+.media-card, .partner-card, .biz-success-card, .biz-project-card, .biz-uni-card { will-change: transform; }
