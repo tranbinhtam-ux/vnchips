@@ -151,6 +151,9 @@
 
     loadCKEditor(function () {
       CKEDITOR.config.versionCheck = false;
+      // Do not prefill Width/Height in the Image dialog: a hard width with a stale
+      // height is what squashes a picture out of shape. CSS already caps the width.
+      CKEDITOR.config.image_prefillDimensions = false;
       if (opts.baseHref) CKEDITOR.config.baseHref = opts.baseHref;
       var cfg = {
         height: opts.height || 380,

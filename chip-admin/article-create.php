@@ -179,7 +179,9 @@ require_once __DIR__ . '/includes/header.php';
 
         <!-- Container for CKEditor Visual -->
         <div id="editor-visual-container">
-          <textarea id="ckeditor-instance"><?= e($_POST['content'] ?? '<p>Write your detailed semiconductor article or announcement here...</p>') ?></textarea>
+          <?php // Starts empty on purpose: the hint below is a placeholder, not content, so an
+                // article is never published with sample text nobody noticed was still there. ?>
+          <textarea id="ckeditor-instance"><?= e($_POST['content'] ?? '') ?></textarea>
         </div>
 
         <!-- Container for Ace HTML Editor -->
@@ -365,11 +367,16 @@ document.addEventListener('DOMContentLoaded', function() {
   // Initialize CKEditor
   if (typeof CKEDITOR !== 'undefined') {
     CKEDITOR.config.versionCheck = false;
+      // Do not prefill Width/Height in the Image dialog: a hard width with a stale
+      // height is what squashes a picture out of shape. CSS already caps the width.
+      CKEDITOR.config.image_prefillDimensions = false;
     CKEDITOR.config.baseHref = '<?= absolute_url() ?>';
     ckInstance = CKEDITOR.replace('ckeditor-instance', {
       height: 480,
       removeButtons: 'Save,NewPage,ExportPdf,Preview,Print',
       extraPlugins: 'uploadimage,justify',
+      // A greyed hint that disappears on the first keystroke and never becomes content
+      editorplaceholder: 'Nhập nội dung bài viết tại đây…',
       // Both routes CKEditor can take to upload: the Image dialog's Upload tab, and drag-drop / paste
       filebrowserImageUploadUrl: '<?= absolute_url(ADMIN_DIR . '/ajax/ckeditor-upload.php') ?>?type=Images',
       uploadUrl: '<?= absolute_url(ADMIN_DIR . '/ajax/ckeditor-upload.php') ?>?responseType=json',
@@ -388,7 +395,7 @@ document.addEventListener('DOMContentLoaded', function() {
     aceInstance = ace.edit("ace-editor");
     aceInstance.setTheme("ace/theme/monokai");
     aceInstance.session.setMode("ace/mode/html");
-    aceInstance.setValue(masterContent.value || '<p>Write your detailed semiconductor article or announcement here...</p>', -1);
+    aceInstance.setValue(masterContent.value, -1);
     aceInstance.setOptions({
       fontSize: "14px",
       wrap: true,
