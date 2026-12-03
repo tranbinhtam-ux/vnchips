@@ -164,6 +164,13 @@
         startupFocus: false
       };
       if (opts.toolbar) cfg.toolbar = opts.toolbar;
+      // Image upload endpoints, when the caller gives them: CKEditor needs the
+      // drag-drop/paste URL and the Image dialog's Upload tab URL separately.
+      if (opts.uploadUrl) cfg.uploadUrl = opts.uploadUrl;
+      if (opts.filebrowserImageUploadUrl) {
+        cfg.filebrowserImageUploadUrl = opts.filebrowserImageUploadUrl;
+        cfg.filebrowserImageUploadMethod = opts.filebrowserImageUploadMethod || 'form';
+      }
       if (opts.inline) {
         // tooltip panels must stay inline HTML (no <p>): Enter inserts <br>, no auto paragraphs
         cfg.enterMode = CKEDITOR.ENTER_BR;

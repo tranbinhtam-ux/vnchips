@@ -10,7 +10,22 @@ if (!defined('VNCHIP_APP')) {
 require_once __DIR__ . '/../../models/Admin.php';
 require_once __DIR__ . '/../../models/AdminRole.php';
 
-// Enforce authentication
+$adminIsAjaxRequest = strpos(str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? ''), '/ajax/') !== false;
+
+// Enforce authentication. Endpoints get JSON: redirecting an XHR to the login page
+// just hands the caller a login form it cannot read, which surfaces as a nonsense
+// error in the editor once the 24-hour session runs out.
+if ($adminIsAjaxRequest && !Admin::check()) {
+    http_response_code(401);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode([
+        'success' => false,
+        'uploaded' => 0,
+        'error' => ['message' => 'Phiên đăng nhập đã hết hạn. Hãy mở lại trang quản trị và đăng nhập, rồi thử lại.'],
+    ]);
+    exit;
+}
+
 Admin::requireAuth();
 
 /**
@@ -22,7 +37,7 @@ Admin::requireAuth();
  * before its permission is declared.
  */
 $adminScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
-$adminIsAjax = strpos(str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? ''), '/ajax/') !== false;
+$adminIsAjax = $adminIsAjaxRequest;
 
 if (isset($adminRequiredPermission)) {
     $requiredPermission = $adminRequiredPermission;

@@ -41,6 +41,7 @@ $sidebarGroups = [
     ],
     'System' => [
         'site-settings' => ['site-settings.php', 'fa-gear', 'Global Settings', 0],
+        'email-settings' => ['email-settings.php', 'fa-envelope-circle-check', 'Email & SMTP', 0],
         'users'         => ['users.php', 'fa-users-gear', 'Users & Permissions', 0],
         'roles'         => ['roles.php', 'fa-user-lock', 'Roles', 0],
         'profile'       => ['profile.php', 'fa-user-shield', 'Admin Profile', 0],

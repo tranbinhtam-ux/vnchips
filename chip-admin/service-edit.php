@@ -305,7 +305,11 @@ document.addEventListener('DOMContentLoaded', function() {
     height: 420,
     baseHref: '<?= absolute_url() ?>',
     extraPlugins: 'uploadimage,justify',
-    contentsCss: ['https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css', '<?= absolute_url(ADMIN_DIR . '/assets/css/editor-content.css') ?>?v=<?= @filemtime(__DIR__ . '/assets/css/editor-content.css') ?>'],
+    // Both routes CKEditor can take to upload: the Image dialog's Upload tab, and drag-drop / paste
+    filebrowserImageUploadUrl: '<?= absolute_url(ADMIN_DIR . '/ajax/ckeditor-upload.php') ?>?type=Images',
+    uploadUrl: '<?= absolute_url(ADMIN_DIR . '/ajax/ckeditor-upload.php') ?>?responseType=json',
+    filebrowserImageUploadMethod: 'form',
+    contentsCss:['https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css', '<?= absolute_url(ADMIN_DIR . '/assets/css/editor-content.css') ?>?v=<?= @filemtime(__DIR__ . '/assets/css/editor-content.css') ?>'],
     onChange: renderUsed,
     onCaret: function(markerKw, selected) {
       if (markerKw) {

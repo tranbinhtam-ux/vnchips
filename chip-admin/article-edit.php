@@ -396,6 +396,10 @@ document.addEventListener('DOMContentLoaded', function() {
       height: 480,
       removeButtons: 'Save,NewPage,ExportPdf,Preview,Print',
       extraPlugins: 'uploadimage,justify',
+      // Both routes CKEditor can take to upload: the Image dialog's Upload tab, and drag-drop / paste
+      filebrowserImageUploadUrl: '<?= absolute_url(ADMIN_DIR . '/ajax/ckeditor-upload.php') ?>?type=Images',
+      uploadUrl: '<?= absolute_url(ADMIN_DIR . '/ajax/ckeditor-upload.php') ?>?responseType=json',
+      filebrowserImageUploadMethod: 'form',
       baseHref: '<?= absolute_url() ?>',
       contentsCss: ['https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css', '<?= absolute_url(ADMIN_DIR . '/assets/css/editor-content.css') ?>?v=<?= @filemtime(__DIR__ . '/assets/css/editor-content.css') ?>'],
     });

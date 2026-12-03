@@ -5024,6 +5024,7 @@ function removeLiveConductCardRow(idx) {
   const AJAX = '<?= admin_url("ajax/live-edit.php") ?>';
   const ADMIN_CSS = '<?= absolute_url(ADMIN_DIR . '/assets/css/editor-content.css') ?>?v=<?= @filemtime(__DIR__ . '/../' . ADMIN_DIR . '/assets/css/editor-content.css') ?>';
   const BASE = '<?= absolute_url() ?>';
+  const UPLOAD_URL = '<?= absolute_url(ADMIN_DIR . '/ajax/ckeditor-upload.php') ?>';
   const SE = window.VNServiceEditor;
 
   let bodyCtl = null;      // item body editor
@@ -5100,6 +5101,9 @@ function removeLiveConductCardRow(idx) {
     bodyCtl = SE.create('svcItemBody', {
       height: 360,
       baseHref: BASE,
+      extraPlugins: 'uploadimage,justify',
+      filebrowserImageUploadUrl: UPLOAD_URL + '?type=Images',
+      uploadUrl: UPLOAD_URL + '?responseType=json',
       contentsCss: ['https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css', ADMIN_CSS],
       baseFloatZIndex: 10000200,
       onChange: refreshKwList,

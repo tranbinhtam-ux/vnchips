@@ -106,6 +106,8 @@ class AdminRole {
             'menus.php'          => 'menus.manage',
 
             'site-settings.php'  => 'site_settings.manage',
+            // SMTP credentials live here, so it sits with the system settings
+            'email-settings.php' => 'site_settings.manage',
             'users.php'          => 'users.manage',
             'user-edit.php'      => 'users.manage',
             'roles.php'          => 'users.manage',
